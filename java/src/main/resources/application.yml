@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: carddemo
+  datasource:
+    url: jdbc:postgresql://localhost:5432/carddemo
+    username: carddemo
+    password: carddemo
