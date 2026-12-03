@@ -95,6 +95,16 @@ def render(inv: dict) -> str:
                      ", ".join(entry), ", ".join(calls), ", ".join(p.get("mapsets", {})), p.get("purpose")])
     out.append(table(["Program", "Module", "Kind", "Lang", "LOC", "Entered from", "Calls", "Mapset", "Purpose"], rows))
 
+    out.append("\n\n## CICS files\n")
+    users = defaultdict(set)
+    for name, p in programs.items():
+        for f, use in p.get("cics_files", {}).items():
+            users[f].add(f"{name} {letters(use['access'])}")
+    out.append(table(["CICS file", "Dataset", "Programs"], [
+        [f, (d.get("DSNAME") or "").removeprefix("AWS.M2.CARDDEMO."), ", ".join(sorted(users.get(f, [])))]
+        for f, d in inv["cics"]["files"].items()
+    ]))
+
     store_rows = [r for r in access if r["resource"].split(":")[0] in STORE_TYPES]
     stores = sorted({r["resource"] for r in store_rows}, key=lambda s: (STORE_TYPES.index(s.split(":")[0]), s))
     by_actor = defaultdict(dict)
