@@ -2,7 +2,7 @@
 
     python3 -m unittest discover -s tools/inventory -v
 """
-import json, re, sys, unittest
+import json, sys, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
